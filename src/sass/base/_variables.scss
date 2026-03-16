@@ -1,0 +1,30 @@
+html {
+  // Obligamos al navegador a dejarle el control a Lenis
+  scroll-behavior: auto !important; 
+}
+
+// --- COLORES --- //
+$color-bg:        #0a0a0a;
+$color-bg-alt:    #0a0a0a;
+$color-text:      #F5F5F5;
+$color-muted:     #b0b0b0;
+$color-accent:    #00A896; // Tu verde/teal característico
+$color-secondary: #004e92;
+$color-red:       #E64A19;
+
+// --- TIPOGRAFÍAS ---
+$font-body: 'Playfair Display', 'Montserrat', 'Cinzel', serif;
+$font-title:  'Barlow', 'Poppins', 'Inter', sans-serif;
+
+// --- LAYOUT & EFECTOS ---
+$container: 1200px;
+$glass:     rgba(255,255,255,0.06);
+$radius: 10px;
+
+// --- BREAKPOINTS ---
+$breakpoints: (
+  'mobile':  768px,
+  'tablet':  1024px,
+  'desktop': 1440px,
+  'wide':    1920px
+);

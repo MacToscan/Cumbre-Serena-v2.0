@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Producciones Cumbre Serena</title>
+
+    <link rel="icon" href="/img/favicon.png" type="image/png">
+    
+    <meta property="og:title" content="Cumbre Serena World Productions">
+    <meta property="og:description" content="Productora cinematográfica. Cine con identidad, rigor y proyección internacional.">
+    <meta property="og:image" content="https://TU-DOMINIO-DE-NETLIFY.netlify.app/img/logo-whatsapp.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://TU-DOMINIO-DE-NETLIFY.netlify.app/">
+    <meta property="og:type" content="website">
+    
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Inter:wght@400..700&family=Montserrat:wght@800&family=Poppins:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+  <body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        CUMBRE SERENA WORLD PRODUCTIONS
+        <img src="/img/logo1.png" alt="Logotipo Cumbre Serena">
+      </a>
+      
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="hamburger">☰</label>
+      
+      <nav class="menu">
+        <a href="index.html" class="active">INICIO</a>
+        <a href="about.html">QUIÉNES SOMOS</a>
+        <a href="#projects">PROYECTOS</a>
+        <a href="#contact" class="cta">CONTACTO</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="movie-slider">
+    
+    <div class="slider-media">
+      <button class="arrow prev-arrow"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="arrow next-arrow"><i class="fa-solid fa-chevron-right"></i></button>
+
+      <video class="bg-video" autoplay muted loop playsinline poster="/img/logo1.png">
+        <source src="/videos/entrada.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="slider-info">
+      
+      <div class="slider-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <h2 class="movie-title">CUMBRE SERENA</h2>
+      
+      <p class="movie-status">CREANDO ILUSIÓN AUDIOVISUAL</p>
+
+      <div class="slider-actions">
+        <a href="#manifesto" class="btn-action">VER MÁS</a>
+        <div class="media-controls">
+          <button id="play-pause-btn"><i class="fa-solid fa-pause"></i></button>
+          <button id="mute-btn"><i class="fa-solid fa-volume-xmark"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="manifesto" class="manifesto">
+    <div class="manifesto-container">
+      <h2 class="manifesto-title">CINE CON IDENTIDAD</h2>
+      <p class="manifesto-text">
+        Desarrollamos proyectos sólidos y con proyección internacional. Combinamos una mirada creativa inconfundible con una gestión financiera precisa, buscando historias que conecten y perduren en el tiempo.
+      </p>
+      
+      <a href="about.html" class="btn-outline">CONOCE AL EQUIPO</a>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    
+    <article class="project-card project-done">
+      <img src="/img/elramo.webp" alt="Fotograma El Ramo" class="project-img">
+      <div class="project-info">
+        <span class="project-badge">CORTOMETRAJE</span>
+        <h3 class="project-title"></h3>
+        <a href="elramo.html" class="project-link">VER DETALLES <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+    
+
+    <article class="project-card project-future">
+      <div class="project-info-center">
+        <span class="project-badge accent">EN PREPRODUCCIÓN</span>
+        <div class="project-logo-wrapper">
+          <img src="/img/titulo_carneycal.png" alt="Carne y Cal" class="project-logo">
+        </div>
+        <p class="project-type">LARGOMETRAJE · ADAPTACIÓN LITERARIA</p>
+        <a href="carneycal.html" class="project-link future-link">DESCUBRE EL PROYECTO <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="parallax-divider">
+    <div class="parallax-overlay"></div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="contact-container">
+      <h2>HABLEMOS</h2>
+      <p>Contacta con la productora.</p>
+      
+      <form class="minimal-form" name="contacto-home" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contacto-home" />
+        
+        <div class="input-group">
+          <input type="text" name="nombre" required placeholder="Tu nombre">
+        </div>
+        
+        <div class="input-group">
+          <input type="email" name="email" required placeholder="Tu correo electrónico">
+        </div>
+
+        <div class="honeypot-field" aria-hidden="true">
+          <label for="website_url">Si eres humano, deja este campo vacío</label>
+          <input type="text" name="website_url" id="website_url" tabindex="-1" autocomplete="off">
+        </div>
+        
+        <div class="input-group">
+          <textarea name="mensaje" rows="1" required placeholder="Tu mensaje..."></textarea>
+        </div>
+
+        <button class="btn-solid" type="submit">ENVIAR MENSAJE</button>
+      </form>
+
+      <div class="direct-contact-info">
+        <a href="mailto:cumbreserenawp@cumbreserena.com"><i class="fa-solid fa-envelope"></i> cumbreserenawp@cumbreserena.com</a>
+        <a href="tel:+34622360554"><i class="fa-solid fa-phone"></i> +34 622 360 554</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="main-footer">
+    <div class="footer-content">
+      <img src="img/logo1.png" alt="" style="width: 40px;">
+      <div class="footer-logo">CUMBRE SERENA WORLD PRODUCTIONS</div>
+      
+      <div class="footer-links">
+        <a href="https://www.instagram.com/produccionescumbreserena/"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@produccionescumbreserena?lang=es"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://www.linkedin.com/in/producciones-cumbre-serena-56523a3b6/"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+      
+      <div class="footer-legal">
+        <a href="privacy.html">Política de Privacidad</a>
+        <span class="separator">·</span>
+        <a href="legal.html">Aviso Legal</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Cumbre Serena World Productions. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+   
+  </body>
+</html>

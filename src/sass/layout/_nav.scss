@@ -1,0 +1,142 @@
+@use "../base/variables" as *;
+
+.nav {
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.85); // Un poco transparente
+  backdrop-filter: blur(10px); // Efecto cristal
+  z-index: 300;
+  border-bottom: 1px solid rgba(255,255,255,0.05); // Borde súper sutil
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  padding: 0 2rem;
+  max-width: $container;
+  margin: 0 auto;
+}
+
+.brand {
+  font-family: $font-title;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $color-text;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none; 
+
+  img {
+    height: 40px; // Un pelín más pequeño para que sea elegante
+    width: auto; 
+  }
+}
+
+/* --- MENÚ DESKTOP --- */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  a {
+    font-family: $font-title;
+    color: $color-muted;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $color-accent;
+    }
+
+    &.active {
+      color: $color-accent;
+      font-weight: 700;
+    }
+
+    &.cta {
+      background-color: $color-accent;
+      color: $color-bg;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+
+      &:hover {
+        background-color: #008f80; // Un tono más oscuro al pasar el ratón
+        color: white;
+      }
+    }
+  }
+}
+
+/* --- HAMBURGUESA MÓVIL --- */
+.nav-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  color: $color-text; 
+  cursor: pointer;
+}
+
+/* --- RESPONSIVE TABLET / MÓVIL --- */
+@media (max-width: 900px) {
+  .nav-inner {
+    padding: 0 1rem;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .menu {
+    display: none; 
+    flex-direction: column;
+    position: absolute;
+    top: 70px; 
+    left: 0;
+    width: 100%;
+    background: $color-bg;
+    text-align: center;
+    padding: 1rem 0;
+    border-top: 2px solid $color-accent;
+
+    a {
+      display: block;
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: $color-text;
+      
+      &.cta {
+        background: transparent;
+        color: $color-accent;
+      }
+    }
+  }
+
+  // Lógica de apertura del menú móvil
+  .nav-toggle:checked ~ .menu {
+    display: flex;
+  }
+}
+
+@media (max-width: 500px) {
+  .brand {
+    font-size: 0.7rem; // Texto más pequeño en móviles
+    white-space: nowrap;
+    
+    img {
+      height: 30px; 
+    }
+  }
+}

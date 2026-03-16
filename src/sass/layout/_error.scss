@@ -1,0 +1,57 @@
+@use '../base/variables' as *;
+
+.error-page {
+  height: 80vh; // Ocupa casi toda la pantalla
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #000;
+
+  .error-text {
+    padding: 2rem;
+  }
+
+  .error-code {
+    font-family: $font-title; // Barlow o similar
+    font-size: 3rem;
+    color: $color-accent;
+    letter-spacing: 5px;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+  }
+
+  .error-title {
+    font-family: $font-body; // Playfair Display
+    font-size: clamp(1.5rem, 8vw, 1.5rem);
+    color: $color-accent;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+  }
+
+  .error-message {
+    font-family: $font-title;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 3rem;
+  }
+
+  .btn-back {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    text-decoration: none;
+    font-family: $font-title;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    transition: all 0.4s ease;
+
+    &:hover {
+      background-color: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+  }
+}

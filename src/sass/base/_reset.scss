@@ -1,0 +1,14 @@
+@use './variables' as *;
+
+// Quitamos los márgenes por defecto de todo
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden; // Evita que se pueda hacer scroll hacia los lados
+  background-color: $color-bg; // Fondo negro para que si falta algo no sea blanco
+}

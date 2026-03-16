@@ -1,0 +1,469 @@
+@use '../base/variables' as *;
+
+// ==========================================
+// 3. MANIFIESTO
+// ==========================================
+.manifesto {
+  background-color: $color-bg;
+  padding: 6rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+
+  .manifesto-container {
+    max-width: 800px;
+  }
+
+  .manifesto-title {
+    font-family: $font-title;
+    color: $color-accent;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    margin-bottom: 2.5rem;
+  }
+
+  .manifesto-text {
+    font-family: $font-title; // Playfair (Elegante)
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+  }
+
+  .btn-outline {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 10px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: $color-text;
+    text-decoration: none;
+    font-family: $font-title;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: $color-accent;
+      color: $color-accent;
+    }
+  }
+}
+
+// ==========================================
+// 4. PROYECTOS (El Músculo)
+// ==========================================
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  align-items: center; // Centramos las tarjetas
+  width: 100%;
+  padding: 2rem 1.5rem; // Damos margen a los lados en móvil
+  gap: 2.5rem; // Espacio entre el corto y el largo
+}
+
+.project-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px; // Tope de ancho para que queden como pósters
+  height: 55vh; // Un pelín más bajitas
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px; // Bordes redondeados elegantes
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6); // Sombra para que floten
+}
+
+// Proyecto 1 (Con imagen)
+.project-done {
+  background-color: #111;
+
+  .project-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    opacity: 0.6; // Oscurecemos la foto para que se lea el texto
+    transition: opacity 0.5s ease;
+  }
+
+  &:hover .project-img {
+    opacity: 0.4;
+  }
+
+  .project-info {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+  }
+}
+
+// Proyecto 2 (Tipográfico / Futuro)
+.project-future {
+  background-color: #0a0a0a;
+
+  .project-info-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center; // Asegura que todo el contenido esté bien centrado
+  }
+
+  // 👉 NUEVOS ESTILOS PARA EL LOGO PNG
+  .project-logo-wrapper {
+    margin: 1.5rem 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .project-logo {
+    max-width: 220px; // Tamaño ideal para la tarjeta en móvil
+    height: auto;
+    object-fit: contain;
+    // Un pequeño truco de luz para que el rojo destaque sobre el negro
+    filter: drop-shadow(0px 0px 10px rgba(255, 255, 255, 0.15)); 
+    transition: transform 0.4s ease;
+  }
+
+  // Efecto chulo: el logo hace un pequeñísimo zoom al pasar el ratón por la tarjeta
+  &:hover .project-logo {
+    transform: scale(1.05);
+  }
+
+  .project-type {
+    font-family: $font-title;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+  }
+
+  .future-link {
+    margin-top: 2.5rem; 
+  }
+}
+
+// Comunes de Proyectos
+.project-badge {
+  font-family: $font-title;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: #fff;
+  
+  &.accent { color: $color-accent; }
+}
+
+.project-title {
+  font-family: $font-title;
+  font-size: 2.5rem;
+  color: #fff;
+  letter-spacing: 3px;
+  margin: 1rem 0;
+}
+
+.project-link {
+  color: $color-accent;
+  text-decoration: none;
+  font-family: $font-title;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  
+  &:hover { color: #fff; }
+}
+
+// ==========================================
+// 4.5. DIVISOR PARALLAX (El método de la web antigua)
+// ==========================================
+
+// A. EL CONTENEDOR (La caja que recorta el fondo en Safari)
+.parallax-divider {
+  position: relative;
+  width: 100%;
+  height: 50vh; 
+  min-height: 250px;
+  
+  // 👉 EL TRUCO QUE TENÍAS EN TU WEB ANTIGUA:
+  overflow: hidden; 
+  clip-path: inset(0); 
+  background: transparent !important; 
+}
+
+// B. EL FONDO "FANTASMA" (El que hace el parallax real)
+.parallax-divider::before {
+  content: '';
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; // Que cubra toda la pantalla
+  
+  // Tu foto de rodaje:
+  background-image: url('/img/rodaje_vertical.webp'); 
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  
+  z-index: -1; 
+  will-change: transform; // Tu optimización para evitar tirones
+  pointer-events: none;
+}
+
+// C. EL DEGRADADO OSCURO (Para fusionarlo con la web)
+.parallax-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(5,5,5,1) 0%, rgba(5,5,5,0.2) 20%, rgba(5,5,5,0.2) 80%, rgba(5,5,5,1) 100%);
+  z-index: 1;
+}
+
+// ==========================================
+// RESPONSIVE DESKTOP (Min-width: 768px)
+// ==========================================
+@media (min-width: 768px) {
+  // ... (tus otras reglas de desktop) ...
+
+  .parallax-divider {
+    margin-top: 10rem;
+    height: 80vh; 
+  }
+
+  // 👉 AÑADIMOS ESTO PARA CONTROLAR EL ENCUADRE DE LA FOTO EN PC
+  .parallax-divider::before {
+    // El primer valor es el eje X (horizontal), el segundo es el eje Y (vertical).
+    // 'center 20%' significa: centrado a lo ancho, pero enséñame desde el 20% superior.
+    background-position: center 20%; 
+    
+    // Si las caras están MUY arriba en la foto original, puedes probar con:
+    // background-position: center top;
+  }
+}
+
+// ==========================================
+// 5. CONTACTO MINIMALISTA
+// ==========================================
+.contact {
+  background-color: #050505;
+  padding: 6rem 1.5rem;
+  display: flex;
+  justify-content: center;
+
+  .contact-container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  h2 {
+    font-family: $font-title;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-family: $font-body;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 3rem;
+  }
+
+  .minimal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .input-group {
+    width: 100%;
+    
+    input, textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2); // Línea sutil
+      padding: 10px 0;
+      color: #fff;
+      font-family: $font-title;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      &:focus {
+        border-bottom-color: $color-accent; // Se ilumina en Teal al escribir
+      }
+    }
+  }
+
+  .btn-solid {
+    background-color: $color-text;
+    color: $color-bg;
+    border: none;
+    padding: 15px;
+    font-family: $font-title;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: $color-accent;
+      color: #fff;
+    }
+  }
+}
+
+// Info de contacto directo (debajo del formulario)
+  .direct-contact-info {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    
+    a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      font-family: $font-title;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      &:hover {
+        color: $color-accent; // Se ilumina en Teal
+      }
+
+      i {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .honeypot-field {
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 0;
+    width: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+  // --- RESPONSIVE DESKTOP PARA EL CONTACTO ---
+  @media (min-width: 768px) {
+    .direct-contact-info {
+      flex-direction: row; // En PC, uno al lado del otro
+      justify-content: center;
+      gap: 4rem;
+    }
+  }
+
+
+
+// ==========================================
+// 6. FOOTER
+// ==========================================
+.main-footer {
+  background-color: #000;
+  padding: 4rem 1.5rem 2rem 1.5rem;
+  text-align: center;
+
+  .footer-logo {
+    font-family: $font-title;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+
+    a {
+      color: $color-accent;
+      text-decoration: none;
+      font-family: $font-title;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+
+      &:hover { color: #fff; }
+    }
+  }
+
+  .footer-legal {
+    margin-bottom: 3rem;
+    
+    a, .separator {
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-family: $font-title;
+      margin: 0 0.5rem;
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 2rem;
+    
+    p {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 0.75rem;
+      font-family: $font-title;
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE DESKTOP (Min-width: 768px)
+// ==========================================
+@media (min-width: 768px) {
+  .manifesto {
+    padding: 10rem 2rem;
+    
+    .manifesto-text {
+      font-size: 2.2rem; // Texto enorme e impactante en PC
+    }
+  }
+
+  // En PC, los proyectos se ponen uno al lado del otro
+  .projects {
+    flex-direction: row;
+    justify-content: center; // Los agrupa en el centro de la pantalla
+    height: auto; 
+    padding: 6rem 2rem;
+  }
+
+  .project-card {
+    width: 30%; 
+    max-width: 450px; // Evita que se hagan gigantes en pantallas enormes
+    height: 55vh;
+  }
+
+  .contact {
+    padding: 8rem 2rem;
+  }
+}
